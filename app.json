@@ -8,7 +8,7 @@
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.personalhub.mobile"
+      "bundleIdentifier": "com.jpeman.personalhub"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,7 +18,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.personalhub.mobile"
+      "package": "com.jpeman.personalhub"
     },
     "web": {
       "favicon": "./assets/favicon.png"
@@ -26,6 +26,15 @@
     "scheme": "personalhub",
     "runtimeVersion": {
       "policy": "appVersion"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6a80d1b4-fc7d-41a6-8483-56ccba5c71d7"
+      }
+    },
+    "owner": "jpeman",
+    "updates": {
+      "url": "https://u.expo.dev/6a80d1b4-fc7d-41a6-8483-56ccba5c71d7"
     }
   }
 }

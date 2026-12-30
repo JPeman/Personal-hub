@@ -22,14 +22,17 @@ jobs:
       - run: npx expo export --platform ios --output-dir dist
       - name: Check if Expo is linked
         id: expo
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           node -e 'const c=require("./app.json").expo; console.log("linked="+Boolean(c.extra?.eas?.projectId&&c.updates?.url))' >> "$GITHUB_OUTPUT"
+          if [ -n "$EXPO_TOKEN" ]; then echo "token=true" >> "$GITHUB_OUTPUT"; else echo "token=false" >> "$GITHUB_OUTPUT"; fi
       - name: Set up EAS
-        if: steps.expo.outputs.linked == 'true'
+        if: steps.expo.outputs.linked == 'true' && steps.expo.outputs.token == 'true'
         uses: expo/expo-github-action@v8
         with:
           eas-version: latest
           token: ${{ secrets.EXPO_TOKEN }}
       - name: Publish preview
-        if: steps.expo.outputs.linked == 'true'
+        if: steps.expo.outputs.linked == 'true' && steps.expo.outputs.token == 'true'
         run: eas update --channel preview --message "Preview ${{ github.sha }}" --non-interactive
